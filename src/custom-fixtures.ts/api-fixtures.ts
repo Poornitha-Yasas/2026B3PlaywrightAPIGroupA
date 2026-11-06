@@ -4,12 +4,14 @@ import { UserApi } from '../services/user-api';
 import { envConfig } from '../config/env.config';
 import { getAuthToken } from '../util/auth-helper';
 import { ContactRequest } from '../services/contact-request-api';
+import { SearchApi } from '../services/search-api';
 
 
 type MyFixtures = {
   apiClient: ApiClient;
   userApi: UserApi;
   contactRequestApi: ContactRequest;
+  searchApi: SearchApi;
 };
 
 export const test = base.extend<MyFixtures>({
@@ -33,6 +35,9 @@ export const test = base.extend<MyFixtures>({
   },
   contactRequestApi: async ({ apiClient }, use) => {
     await use(new ContactRequest(apiClient));
+  },
+  searchApi: async ({ apiClient }, use) => {
+    await use(new SearchApi(apiClient));
   },
 });
 
