@@ -8,7 +8,7 @@ export class ApiClient {
 
   async get(
     url: string,
-    options?: { auth?: boolean }
+    options?: { auth?: boolean; params?: Record<string, string | number | boolean> }
   ) {
     const headers: Record<string, string> = {};
 
@@ -16,7 +16,10 @@ export class ApiClient {
       headers.Authorization = `Bearer ${this.token}`;
     }
 
-    const response = await this.context.get(url, { headers });
+    const response = await this.context.get(url, {
+      headers,
+      ...(options?.params && { params: options.params }),
+    });
 
     if (!response.ok()) {
       throw new Error(
