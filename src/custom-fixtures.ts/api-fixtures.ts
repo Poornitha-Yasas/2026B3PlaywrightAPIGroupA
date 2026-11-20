@@ -4,6 +4,7 @@ import { UserApi } from '../services/user-api';
 import { envConfig } from '../config/env.config';
 import { getAuthToken } from '../util/auth-helper';
 import { ContactRequest } from '../services/contact-request-api';
+import { SearchApi } from '../services/search-api';
 import { ConsoleRequestsApi } from '../services/console-requests-api';
 import { ConsoleChatApi } from '../services/console-chat-api';
 
@@ -12,6 +13,7 @@ type MyFixtures = {
   apiClient: ApiClient;
   userApi: UserApi;
   contactRequestApi: ContactRequest;
+  searchApi: SearchApi;
   consoleRequestsApi: ConsoleRequestsApi;
   consoleChatApi: ConsoleChatApi;
 };
@@ -37,6 +39,9 @@ export const test = base.extend<MyFixtures>({
   },
   contactRequestApi: async ({ apiClient }, use) => {
     await use(new ContactRequest(apiClient));
+  },
+  searchApi: async ({ apiClient }, use) => {
+    await use(new SearchApi(apiClient));
   },
   consoleRequestsApi: async ({ apiClient }, use) => {
     await use(new ConsoleRequestsApi(apiClient));
