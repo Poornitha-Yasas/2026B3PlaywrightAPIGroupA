@@ -5,7 +5,7 @@ export class UserApi {
   constructor(private readonly client: ApiClient) { }
 
   async getProfile() {
-    return this.client.get('me', { auth: true });
+    return this.client.get('me');
   }
 
 }

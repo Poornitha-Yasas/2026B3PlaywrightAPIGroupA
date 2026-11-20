@@ -1,17 +1,20 @@
 import type { APIRequestContext } from '@playwright/test';
-import { envConfig } from '../config/env.config';
+import { MOCK_AUTH_API, envConfig } from '../config/env.config';
 
 export async function getAuthToken(
   context: APIRequestContext
 ): Promise<string> {
+  if (MOCK_AUTH_API) {
+    return 'mock-token';
+  }
+
   const requestBody = {
     email: envConfig.EMAIL,
-    password: envConfig.PASSWORD,
-
+    password: envConfig.PASSWORD
   };
 
   const response = await context.post(envConfig.TOKEN_PATH, {
-    data: requestBody,
+    data: requestBody
   });
 
   if (!response.ok()) {

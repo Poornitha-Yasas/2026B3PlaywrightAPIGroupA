@@ -1,4 +1,4 @@
-import { expect, test } from "../src/custom-fixtures.ts/api-fixtures";
+import { expect, test } from "../src/fixtures/api-fixtures";
 import { userInfo } from "../src/data/user-api-test-data";
 
 

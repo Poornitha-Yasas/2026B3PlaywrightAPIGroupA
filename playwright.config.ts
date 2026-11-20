@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { ENV } from './src/config/env.config';
 
 
 /**
@@ -14,6 +15,9 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+  use: {
+    baseURL: ENV.BASE_URL,
+  },
   /* Run tests in files in parallel */
   fullyParallel: true,
  

@@ -1,4 +1,4 @@
-import { expect, test } from '../src/custom-fixtures.ts/api-fixtures';
+import { expect, test } from '../src/fixtures/api-fixtures';
 import { searchTestData } from '../src/data/search-test-data';
 
 test.describe('Search API Tests', () => {
