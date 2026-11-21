@@ -48,7 +48,7 @@ export class ApiClient {
     if (path === 'me') {
       return mockResponse(200, {
         display_name: ENV.DISPLAY_NAME || '',
-        email: ENV.EMAIL || 'mock@example.com'
+        email: ENV.EMAIL || ''
       });
     }
     if (path === 'pros') {
