@@ -1,4 +1,4 @@
-import { test as base, expect, request } from '@playwright/test';
+import { test as base, request } from '@playwright/test';
 import { ApiClient } from '../client/api-client';
 import { UserApi } from '../services/user-api';
 import { envConfig } from '../config/env.config';
@@ -41,4 +41,3 @@ export const test = base.extend<MyFixtures>({
   },
 });
 
-export { expect };
