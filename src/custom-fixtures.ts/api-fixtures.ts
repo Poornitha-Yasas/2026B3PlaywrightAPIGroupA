@@ -7,6 +7,8 @@ import { ContactRequest } from '../services/contact-request-api';
 import { SearchApi } from '../services/search-api';
 import { ConsoleRequestsApi } from '../services/console-requests-api';
 import { ConsoleChatApi } from '../services/console-chat-api';
+import { ConsoleApproveRequestApi } from '../services/console-request-approve-api';
+import { ConsoleRejectRequestApi } from '../services/console-request-reject-spi';
 
 
 type MyFixtures = {
@@ -16,6 +18,8 @@ type MyFixtures = {
   searchApi: SearchApi;
   consoleRequestsApi: ConsoleRequestsApi;
   consoleChatApi: ConsoleChatApi;
+  consoleApproveRequestApi: ConsoleApproveRequestApi;
+  consoleRejectRequestApi: ConsoleRejectRequestApi;
 };
 
 export const test = base.extend<MyFixtures>({
@@ -48,6 +52,12 @@ export const test = base.extend<MyFixtures>({
   },
   consoleChatApi: async ({ apiClient }, use) => {
     await use(new ConsoleChatApi(apiClient));
+  },
+    consoleApproveRequestApi: async ({ apiClient }, use) => {
+    await use(new ConsoleApproveRequestApi(apiClient));
+  },
+  consoleRejectRequestApi: async ({ apiClient }, use) => {
+    await use(new ConsoleRejectRequestApi(apiClient));
   },
 });
 
