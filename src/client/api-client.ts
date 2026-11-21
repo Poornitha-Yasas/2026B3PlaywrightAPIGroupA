@@ -8,7 +8,7 @@ export class ApiClient {
 
   async get(
     url: string,
-    options?: { auth?: boolean }
+    options?: { auth?: boolean; allowHttpErrors?: boolean }
   ) {
     const headers: Record<string, string> = {};
 
@@ -18,7 +18,7 @@ export class ApiClient {
 
     const response = await this.context.get(url, { headers });
 
-    if (!response.ok()) {
+    if (!response.ok() && !options?.allowHttpErrors) {
       throw new Error(
         `GET ${url} failed: ${response.status()} ${await response.text()}`
       );
