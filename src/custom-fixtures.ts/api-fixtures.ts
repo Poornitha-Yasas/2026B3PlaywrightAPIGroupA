@@ -3,7 +3,7 @@ import { ApiClient } from '../client/api-client';
 import { UserApi } from '../services/user-api';
 import { envConfig } from '../config/env.config';
 import { getAuthToken } from '../util/auth-helper';
-import { ContactRequest } from '../services/contact-request-api';
+import { ContactRequest } from '../services/message-request-api';
 import { SearchApi } from '../services/search-api';
 
 
