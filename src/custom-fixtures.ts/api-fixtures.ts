@@ -8,7 +8,7 @@ import { SearchApi } from '../services/search-api';
 import { ConsoleRequestsApi } from '../services/console-requests-api';
 import { ConsoleChatApi } from '../services/console-chat-api';
 import { ConsoleApproveRequestApi } from '../services/console-request-approve-api';
-import { ConsoleRejectRequestApi } from '../services/console-request-reject-spi';
+import { ConsoleRejectRequestApi } from '../services/console-request-reject-api';
 
 
 type MyFixtures = {
