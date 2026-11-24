@@ -124,22 +124,5 @@ export class ProfilePage {
     if (await addButton.isVisible().catch(() => false)) await addButton.click();
   }
 
-  async addWork(preferred = false, title = 'Plumbing Renovation', description = 'Fixed pipes and tiles', imageName = 'image02.jpeg'): Promise<Locator> {
-    const heading = preferred ? /preferred two works|preferred work/i : /work experience|my works|works/i;
-    const section = byText(this.page, heading).first().locator('xpath=..');
-    const add = section.locator('xpath=.//button[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "add work")]');
-    await add.click();
-    const card = byText(this.page, /work\s*1/i).last().locator('xpath=..');
-    const titleField = card.locator('xpath=.//label[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "title")]/following::input[1]');
-    const descriptionField = card.locator('xpath=.//label[contains(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "description")]/following::textarea[1]');
-    await titleField.fill(title);
-    await descriptionField.fill(description);
-    const fileInput = card.locator('xpath=.//input[@type="file"]').first();
-    if (await fileInput.count()) await fileInput.setInputFiles(path.join(imageDirectory, imageName));
-    return card;
-  }
 
-  static asset(name: string): string {
-    return path.join(imageDirectory, name);
-  }
 }

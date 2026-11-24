@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../../../src/core/UiTest';
 import { SignInFunctions } from '../../../src/functions/SignInFunctions';
 
 test('TC-001 signs in with valid credentials', async ({ page }) => {

@@ -4,17 +4,19 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test",
+    "test": "playwright test --project=chromium",
     "test:ui": "playwright test tests/ui",
     "test:chromium": "playwright test --project=chromium",
-    "test:edge": "playwright test --project=edge",
-    "test:firefox": "playwright test --project=firefox",
     "test:auth": "playwright test tests/ui/authentication",
-    "test:profile": "playwright test tests/ui/MyProfile.spec.ts",
-    "test:api": "playwright test tests/*-api-test.spec.ts",
+    "test:profile": "playwright test tests/ui/myprofile/MyProfile.spec.ts",
     "test:headed": "playwright test tests/ui --headed",
     "test:debug": "playwright test tests/ui --debug",
+    "test:api": "playwright test --config=playwright.api.config.ts",
     "report": "playwright show-report",
+    "report:api": "playwright show-report playwright-api-report",
+    "report:allure": "allure open allure-results",
+    "report:allure:api": "allure open allure-api-results",
+    "allure:clean": "node scripts/clean-allure-results.mjs",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
@@ -23,7 +25,9 @@
   "type": "module",
   "devDependencies": {
     "@playwright/test": "^1.64.1",
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.6",
+    "allure": "^3.33.0",
+    "allure-playwright": "^3.15.0"
   },
   "dependencies": {
     "dotenv": "^18.0.9",

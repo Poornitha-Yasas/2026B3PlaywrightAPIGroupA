@@ -1,8 +1,8 @@
 
 export const userInfo ={
 loggedInUser: {
-  "displayName":"Ishari",
-  "email":"risharidevindi@gmail.com"
+  "displayName":"fahad",
+  "email":"fahadazeez2021@gmail.com"
   
 }
 

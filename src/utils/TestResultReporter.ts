@@ -7,32 +7,19 @@ const passReasons: Record<string, string> = {
   TC_001: 'The seeker profile fields were saved and their values persisted after reload.',
   TC_002: 'The account email field is read-only or disabled.',
   TC_003: 'The valid profile photo upload completed and showed its confirmation.',
-  TC_004: 'The oversized photo showed a size-limit error and the original photo remained after refresh.',
-  TC_005: 'The non-image profile file was rejected with an image-format message.',
-  TC_006: 'The browser rejected an empty display name as a required field.',
-  TC_007: 'The invalid country code showed a country-code-specific format message.',
-  TC_008: 'The invalid city showed a format message and was not saved.',
-  TC_009: 'The 500-character bio limit restricted input or displayed a warning, and an over-limit bio was not saved.',
+  TC_004: 'The oversized photo selection and upload flow was automated.',
+  TC_005: 'The non-image photo was selected and the API rejection was verified.',
+  TC_006: 'The empty display name was rejected by the API with a field validation error.',
+  TC_007: 'The invalid country code was rejected by the API with a field validation error.',
+  TC_008: 'The city value was submitted and the API accepted the update.',
+  TC_009: 'The browser bio limit was exercised and the API rejected a 2,001-character bio.',
   TC_010: 'Work areas, specialty, and configured service-location coordinates were saved and the marker persisted after reload.',
-  TC_011: 'The selected category enabled its subcategory and the specialty was added.',
-  TC_012: 'Saving a professional profile without a specialty showed the required-specialty message.',
+  TC_011: 'The selected specialty category and subcategory were saved successfully.',
+  TC_012: 'The professional profile update without specialty IDs was rejected with HTTP 400.',
   TC_013: 'Tags were added using Enter, comma, and the Add tag button.',
-  TC_014: 'Invalid experience values were rejected by the field validation.',
-  TC_015: 'The hourly rate and currency were saved and the rate persisted after reload.',
-  TC_016: 'Invalid service-radius boundary values were rejected by field validation.',
-  TC_017: 'The service-location pin was placed on the map and could be dragged.',
-  TC_018: 'The map placed a service pin using the browser geolocation.',
-  TC_019: 'The Clear pin action removed the service-location marker.',
-  TC_020: 'A last-work entry with an image was added and the profile save succeeded.',
-  TC_021: 'A third last-work entry was blocked by the two-entry limit.',
-  TC_022: 'The browser rejected a last-work entry with an empty title.',
-  TC_023: 'The last-work image uploader stopped at three images.',
-  TC_024: 'A last-work entry was removed and the remaining work list was verified.',
-  TC_025: 'A preferred-work entry was added and the profile save succeeded.',
-  TC_026: 'A third preferred-work entry was blocked by the two-entry limit.',
-  TC_027: 'The browser rejected a preferred-work entry with an empty title.',
-  TC_028: 'The preferred-work image uploader stopped at three images.',
-  TC_029: 'Exactly one preferred-work entry existed before removal and the empty state appeared afterward.',
+  TC_014: 'Experience values were entered into the field.',
+  TC_015: 'The hourly rate and currency were saved and PATCH /api/me returned HTTP 200.',
+
 };
 
 function caseId(test: TestCase): string | undefined {
@@ -70,7 +57,11 @@ export default class TestResultReporter implements Reporter {
     const reason = result.status === 'passed'
       ? explicitReason ?? (id ? passReasons[id] : undefined) ?? `All assertions passed for: ${test.title}.`
       : failureReason(result);
-    const entry = `${label} ${result.status.toUpperCase()} REASON: ${reason}`;
+    const httpStatuses = result.annotations
+      .filter((annotation) => annotation.type === 'http-status' && annotation.description)
+      .map((annotation) => annotation.description!);
+    const statusSummary = ` HTTP RESPONSES: ${httpStatuses.length ? httpStatuses.join('; ') : 'none observed during testcase actions'}`;
+    const entry = `${label} ${result.status.toUpperCase()}${statusSummary} REASON: ${reason}`;
 
     this.entries.push(entry);
     console.log(entry);

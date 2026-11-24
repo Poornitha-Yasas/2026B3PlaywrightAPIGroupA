@@ -9,3 +9,7 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/allure-results/
+/allure-api-results/
+/allure-report/
+/allure-api-report/

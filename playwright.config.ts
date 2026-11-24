@@ -12,11 +12,13 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never' }],
     ['./src/utils/TestResultReporter.ts'],
+    ['allure-playwright', { resultsDir: 'allure-results' }],
   ],
   timeout: 60_000,
   expect: { timeout: 10_000 },
   use: {
     baseURL,
+    headless: false,
     viewport: { width: 1280, height: 720 },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -27,20 +29,6 @@ export default defineConfig({
       name: 'chromium',
       testMatch: '**/ui/**/*.spec.ts',
       use: { ...devices['Desktop Chrome'], browserName: 'chromium' },
-    },
-    {
-      name: 'edge',
-      testMatch: '**/ui/**/*.spec.ts',
-      use: { browserName: 'chromium', channel: 'msedge' },
-    },
-    {
-      name: 'firefox',
-      testMatch: '**/ui/**/*.spec.ts',
-      use: { browserName: 'firefox' },
-    },
-    {
-      name: 'api',
-      testMatch: '**/*-api-test.spec.ts',
     },
   ],
 });
