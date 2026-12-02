@@ -1,13 +1,3 @@
-import { ApiClient } from "../client/api-client";
-
-
-export class ContactRequest {
-  constructor(private readonly client: ApiClient) { }
-
-
-  async sendMessage(requestData: Record<string, unknown>) {
-    return this.client.post('contact-requests', requestData, {
-      auth: true,
-    });
-  }
-}
+// Keep the shared API module path used by main while reusing the
+// message-request implementation already on this branch.
+export { ContactRequest } from './message-request-api';
