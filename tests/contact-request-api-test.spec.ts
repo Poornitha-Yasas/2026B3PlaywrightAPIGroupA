@@ -1,4 +1,4 @@
-import { expect, test } from "../src/custom-fixtures.ts/api-fixtures";
+import { test, expect } from '../src/fixtures/api-fixtures';
 import { contactRequest } from "../src/data/contact-request-test-data";
 import { recordHttpStatus } from "../src/utils/HttpStatusReporter";
 

@@ -1,18 +1,19 @@
 import { test as base, expect, request } from '@playwright/test';
 import { ApiClient } from '../client/api-client';
-import { UserApi } from '../services/user-api';
 import { envConfig } from '../config/env.config';
-import { getAuthToken } from '../util/auth-helper';
-import { ContactRequest } from '../services/contact-request-api';
-import { SearchApi } from '../services/search-api';
-import { ConsoleRequestsApi } from '../services/console-requests-api';
 import { ConsoleChatApi } from '../services/console-chat-api';
 import { ConsoleApproveRequestApi } from '../services/console-request-approve-api';
 import { ConsoleRejectRequestApi } from '../services/console-request-reject-api';
-
+import { ConsoleRequestsApi } from '../services/console-requests-api';
+import { ContactRequest } from '../services/contact-request-api';
+import { ChatApi } from '../services/chat-api';
+import { SearchApi } from '../services/search-api';
+import { UserApi } from '../services/user-api';
+import { getAuthToken } from '../util/auth-helper';
 
 type MyFixtures = {
   apiClient: ApiClient;
+  chatApi: ChatApi;
   userApi: UserApi;
   contactRequestApi: ContactRequest;
   searchApi: SearchApi;
@@ -23,21 +24,19 @@ type MyFixtures = {
 };
 
 export const test = base.extend<MyFixtures>({
-  apiClient: async ({ }, use) => {
-    const context = await request.newContext({
-      baseURL: envConfig.BASE_URL,
-    });
+  apiClient: async ({}, use) => {
+    const context = await request.newContext({ baseURL: envConfig.BASE_URL });
 
     try {
       const token = await getAuthToken(context);
-      const client = new ApiClient(context, token);
-
-      await use(client);
+      await use(new ApiClient(context, token));
     } finally {
       await context.dispose();
     }
   },
-
+  chatApi: async ({ request: apiRequest }, use) => {
+    await use(new ChatApi(apiRequest));
+  },
   userApi: async ({ apiClient }, use) => {
     await use(new UserApi(apiClient));
   },
@@ -53,7 +52,7 @@ export const test = base.extend<MyFixtures>({
   consoleChatApi: async ({ apiClient }, use) => {
     await use(new ConsoleChatApi(apiClient));
   },
-    consoleApproveRequestApi: async ({ apiClient }, use) => {
+  consoleApproveRequestApi: async ({ apiClient }, use) => {
     await use(new ConsoleApproveRequestApi(apiClient));
   },
   consoleRejectRequestApi: async ({ apiClient }, use) => {

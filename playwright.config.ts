@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const baseURL = process.env.APP_BASE_URL ?? 'https://test.ineedtofindsomeonefor.com';
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,

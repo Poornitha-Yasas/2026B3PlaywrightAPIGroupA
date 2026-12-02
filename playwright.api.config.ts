@@ -17,7 +17,7 @@ export default defineConfig({
   projects: [
     {
       name: 'api',
-      testMatch: '**/*-api-test.spec.ts',
+      testMatch: ['**/*-api-test.spec.ts', '**/chat/**/*.spec.ts'],
     },
   ],
 });
