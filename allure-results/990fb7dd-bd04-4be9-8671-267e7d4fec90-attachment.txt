@@ -1,0 +1,2 @@
+[TC_004] Local image preview shown after selection: true
+[TC_004] Avatar upload response: HTTP 413
