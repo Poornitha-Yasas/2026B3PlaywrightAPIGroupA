@@ -54,4 +54,18 @@ export class ApiClient {
 
     return response;
   }
+
+  async patch(
+    url: string,
+    data: Record<string, unknown>,
+    options?: { auth?: boolean }
+  ) {
+    const headers: Record<string, string> = {};
+    if (options?.auth) headers.Authorization = `Bearer ${this.token}`;
+    const response = await this.context.patch(url, { data, headers });
+    if (!response.ok()) {
+      throw new Error(`PATCH ${url} failed: ${response.status()} ${await response.text()}`);
+    }
+    return response;
+  }
 }
