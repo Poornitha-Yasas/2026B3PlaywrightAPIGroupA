@@ -28,7 +28,10 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testMatch: '**/ui/**/*.spec.ts',
+      testMatch: [
+        '**/ui/**/*.spec.ts',
+        '**/api/authentication/**/*.spec.ts',
+      ],
       use: { ...devices['Desktop Chrome'], browserName: 'chromium' },
     },
   ],
