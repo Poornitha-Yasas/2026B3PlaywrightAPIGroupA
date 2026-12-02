@@ -6,6 +6,7 @@ import { ConsoleApproveRequestApi } from '../services/console-request-approve-ap
 import { ConsoleRejectRequestApi } from '../services/console-request-reject-api';
 import { ConsoleRequestsApi } from '../services/console-requests-api';
 import { ContactRequest } from '../services/contact-request-api';
+import { FilterApi } from '../services/filter-api';
 import { ChatApi } from '../services/chat-api';
 import { SearchApi } from '../services/search-api';
 import { UserApi } from '../services/user-api';
@@ -17,6 +18,8 @@ type MyFixtures = {
   userApi: UserApi;
   contactRequestApi: ContactRequest;
   searchApi: SearchApi;
+  filterApi: FilterApi;
+  publicFilterApi: FilterApi;
   consoleRequestsApi: ConsoleRequestsApi;
   consoleChatApi: ConsoleChatApi;
   consoleApproveRequestApi: ConsoleApproveRequestApi;
@@ -45,6 +48,17 @@ export const test = base.extend<MyFixtures>({
   },
   searchApi: async ({ apiClient }, use) => {
     await use(new SearchApi(apiClient));
+  },
+  filterApi: async ({ apiClient }, use) => {
+    await use(new FilterApi(apiClient));
+  },
+  publicFilterApi: async ({}, use) => {
+    const context = await request.newContext({ baseURL: envConfig.BASE_URL });
+    try {
+      await use(new FilterApi(new ApiClient(context, '')));
+    } finally {
+      await context.dispose();
+    }
   },
   consoleRequestsApi: async ({ apiClient }, use) => {
     await use(new ConsoleRequestsApi(apiClient));

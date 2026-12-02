@@ -3,6 +3,7 @@ import { ENV } from '../config/env.config';
 
 type GetOptions = {
   auth?: boolean;
+  allowHttpErrors?: boolean;
   params?: Record<string, string | number | boolean>;
 };
 
