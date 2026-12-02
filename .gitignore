@@ -1,8 +1,15 @@
 
 # Playwright
+.env
+.env.*
+!.env.example
 node_modules/
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/allure-results/
+/allure-api-results/
+/allure-report/
+/allure-api-report/
