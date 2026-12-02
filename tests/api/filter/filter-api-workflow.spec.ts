@@ -1,6 +1,6 @@
-import { expect, test } from '../src/custom-fixtures.ts/api-fixtures';
-import { filterApiTestData as data } from '../src/data/filter-api-test-data';
-import type { FilterParams } from '../src/services/filter-api';
+import { expect, test } from '../../../src/custom-fixtures.ts/api-fixtures';
+import { filterApiTestData as data } from '../../../src/data/filter-api-test-data';
+import type { FilterParams } from '../../../src/services/filter-api';
 import { reportFilterSearch } from './filter-api-reporting';
 
 test('Filter Panel: Browse Professionals API workflow', async ({ filterApi }) => {

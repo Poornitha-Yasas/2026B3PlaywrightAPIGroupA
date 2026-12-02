@@ -1,5 +1,5 @@
-import { test, expect } from '../../src/fixtures/api-fixtures';
-import { ChatTestData } from '../../src/data/chat-test-data';
+import { test, expect } from '../../../src/fixtures/api-fixtures';
+import { ChatTestData } from '../../../src/data/chat-test-data';
 
 test.describe('UC-CHAT-02: Send chat messages', () => {
 

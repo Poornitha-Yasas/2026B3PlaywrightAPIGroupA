@@ -1,7 +1,7 @@
 import { expect, request, test } from '@playwright/test';
-import { envConfig } from '../src/config/env.config';
-import { professionalTestData } from '../src/data/professional-test-data';
-import { ProfessionalApi } from '../src/services/professional-api';
+import { envConfig } from '../../../src/config/env.config';
+import { professionalTestData } from '../../../src/data/professional-test-data';
+import { ProfessionalApi } from '../../../src/services/professional-api';
 
 test.describe('Professional API Tests', () => {
   test('Get professional details by ID', async () => {

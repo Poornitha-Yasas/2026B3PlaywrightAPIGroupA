@@ -1,5 +1,5 @@
-import { expect, test } from '../src/fixtures/api-fixtures';
-import { searchRequest, searchTestData } from '../src/data/search-test-data';
+import { expect, test } from '../../../src/fixtures/api-fixtures';
+import { searchRequest, searchTestData } from '../../../src/data/search-test-data';
 
 test.describe('Search API Tests', () => {
   test('Search pros by keyword', async ({ searchApi }) => {

@@ -1,5 +1,5 @@
 import { test, expect, request as playwrightRequest } from '@playwright/test';
-import { ENV, MOCK_CHAT_API } from '../../src/config/env.config';
+import { ENV, MOCK_CHAT_API } from '../../../src/config/env.config';
 
 test.describe('UC-CHAT-05: Chat authentication and access', () => {
   test('TC-CHAT-009: unauthenticated request is rejected', async () => {

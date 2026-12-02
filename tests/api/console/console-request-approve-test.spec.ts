@@ -1,4 +1,4 @@
-import { expect, test } from '../src/custom-fixtures.ts/api-fixtures';
+import { expect, test } from '../../../src/custom-fixtures.ts/api-fixtures';
 
 test.describe('Console Request Approval API Tests', () => {
   test('Approve contact request 450', async ({ consoleApproveRequestApi }) => {

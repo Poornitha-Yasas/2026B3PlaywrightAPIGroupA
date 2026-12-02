@@ -1,6 +1,6 @@
-import { expect, test } from "../src/custom-fixtures.ts/api-fixtures";
-import { userInfo } from "../src/data/user-api-test-data";
-import { recordHttpStatus } from "../src/utils/HttpStatusReporter";
+import { expect, test } from "../../../src/custom-fixtures.ts/api-fixtures";
+import { userInfo } from "../../../src/data/user-api-test-data";
+import { recordHttpStatus } from "../../../src/utils/HttpStatusReporter";
 
 
 test.describe('User API Tests', () => {

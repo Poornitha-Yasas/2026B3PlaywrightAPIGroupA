@@ -1,5 +1,5 @@
-import { expect, test } from '../src/custom-fixtures.ts/api-fixtures';
-import { filterApiTestData } from '../src/data/filter-api-test-data';
+import { expect, test } from '../../../src/custom-fixtures.ts/api-fixtures';
+import { filterApiTestData } from '../../../src/data/filter-api-test-data';
 import { reportFilterSearch } from './filter-api-reporting';
 
 test.describe('Filter Panel API Tests', () => {

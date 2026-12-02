@@ -1,7 +1,7 @@
 import { STATUS_CODES } from 'node:http';
-import { expect, test } from '../src/custom-fixtures.ts/api-fixtures';
-import { envConfig } from '../src/config/env.config';
-import type { FilterApi, FilterParams } from '../src/services/filter-api';
+import { expect, test } from '../../../src/custom-fixtures.ts/api-fixtures';
+import { envConfig } from '../../../src/config/env.config';
+import type { FilterApi, FilterParams } from '../../../src/services/filter-api';
 
 export async function reportFilterSearch(
     api: FilterApi,
