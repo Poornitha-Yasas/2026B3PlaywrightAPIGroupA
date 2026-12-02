@@ -1,16 +1,24 @@
 export interface SearchFilterParams {
+  q?: string;
+  location?: string;
   category?: string;
   parent_category_id?: number | string;
   category_id?: number | string;
+  minRating?: number;
   preferred_currency?: string;
+  lat?: number;
+  lng?: number;
+  radius_km?: number;
 }
 
-export const searchTestData = {
-  // Scenario: Search field is left completely empty
-  emptySearch: {
-    preferred_currency: 'LKR', // Default currency sent when search is empty
-  },
+export const searchRequest = (overrides: SearchFilterParams = {}) => ({
+  q: 'Plumber',
+  ...overrides,
+});
 
-  // Scenario: Completely empty query (no parameters at all)
-  noParams: {},
+export const searchTestData = {
+  emptySearch: {
+    preferred_currency: 'LKR',
+  } satisfies SearchFilterParams,
+  noParams: {} satisfies SearchFilterParams,
 };
