@@ -1,27 +1,35 @@
 import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv';
 
+dotenv.config();
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+const baseURL = process.env.APP_BASE_URL ?? 'https://test.ineedtofindsomeonefor.com';
 
-/**
- * See https://playwright.dev/docs/test-configuration.
- */
 export default defineConfig({
   testDir: './tests',
-  /* Run tests in files in parallel */
-  fullyParallel: true,
- 
+  fullyParallel: false,
   workers: 1,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-
-
-  
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+    ['./src/utils/TestResultReporter.ts'],
+    ['allure-playwright', { resultsDir: 'allure-results' }],
+  ],
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  use: {
+    baseURL,
+    headless: false,
+    viewport: { width: 1280, height: 720 },
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+  },
+  projects: [
+    {
+      name: 'chromium',
+      testMatch: '**/ui/**/*.spec.ts',
+      use: { ...devices['Desktop Chrome'], browserName: 'chromium' },
+    },
+  ],
 });
