@@ -1,2 +1,0 @@
-[TC_009] Save request: HTTP 400
-[TC_009] Entered Bio length: 2001; saved Bio length after refresh: 5

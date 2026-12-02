@@ -1,1 +1,0 @@
-[TC_008] City value after refresh: '15000'

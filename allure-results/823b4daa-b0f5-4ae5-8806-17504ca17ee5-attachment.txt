@@ -1,3 +1,0 @@
-[TC_010] Geocoded Galle, Sri Lanka to (6.0328139, 80.214955): Galle, Galle District, Southern Province, Sri Lanka (© OpenStreetMap contributors)
-[TC_010] Profile save response: HTTP 200
-[TC_010] Galle marker persisted after refresh at configured coordinates.
