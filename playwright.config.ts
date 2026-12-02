@@ -1,36 +1,35 @@
-
 import { defineConfig, devices } from '@playwright/test';
-import { ENV } from './src/config/env.config';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const baseURL = process.env.APP_BASE_URL ?? 'https://test.ineedtofindsomeonefor.com';
 
 export default defineConfig({
   testDir: './tests',
-
-  use: {
-    baseURL: ENV.BASE_URL,
-
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
-    trace: 'retain-on-failure',
-  },
-
-  projects: [
-    {
-      name: 'chrome',
-      use: {
-        ...devices['Desktop Chrome'],
-        channel: 'chrome',
-        headless: false,
-      },
-    },
-  ],
-
-  fullyParallel: true,
+  fullyParallel: false,
   workers: 1,
-
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
+    ['./src/utils/TestResultReporter.ts'],
+    ['allure-playwright', { resultsDir: 'allure-results' }],
+  ],
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  use: {
+    baseURL,
+    headless: false,
+    viewport: { width: 1280, height: 720 },
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+  },
+  projects: [
+    {
+      name: 'chromium',
+      testMatch: '**/ui/**/*.spec.ts',
+      use: { ...devices['Desktop Chrome'], browserName: 'chromium' },
+    },
   ],
 });
-
-

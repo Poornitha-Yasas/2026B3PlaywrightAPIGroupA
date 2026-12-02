@@ -1,4 +1,3 @@
-
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 import { ENV } from '../config/env.config';
 
@@ -7,11 +6,15 @@ type GetOptions = {
   params?: Record<string, string | number | boolean>;
 };
 
-type PostOptions = {
+type RequestOptions = {
   auth?: boolean;
 };
 
-function mockResponse(status: number, body: unknown, contentType = 'application/json'): APIResponse {
+function mockResponse(
+  status: number,
+  body: unknown,
+  contentType = 'application/json',
+): APIResponse {
   const text = typeof body === 'string' ? body : JSON.stringify(body);
   return {
     status: () => status,
@@ -27,8 +30,10 @@ function mockResponse(status: number, body: unknown, contentType = 'application/
     securityDetails: async () => null,
     serverAddr: async () => null,
     allHeaders: async () => ({ 'content-type': contentType }),
-    headerValue: async (name: string) => (name.toLowerCase() === 'content-type' ? contentType : null),
-    headerValues: async (name: string) => (name.toLowerCase() === 'content-type' ? [contentType] : [])
+    headerValue: async (name: string) =>
+      name.toLowerCase() === 'content-type' ? contentType : null,
+    headerValues: async (name: string) =>
+      name.toLowerCase() === 'content-type' ? [contentType] : [],
   } as unknown as APIResponse;
 }
 
@@ -36,7 +41,7 @@ export class ApiClient {
   constructor(
     private readonly request: APIRequestContext,
     private readonly token?: string,
-    private readonly mock = false
+    private readonly mock = false,
   ) {}
 
   private authHeaders(): Record<string, string> {
@@ -47,8 +52,8 @@ export class ApiClient {
     if (!this.mock) return null;
     if (path === 'me') {
       return mockResponse(200, {
-        display_name: ENV.DISPLAY_NAME || '',
-        email: ENV.EMAIL || ''
+        display_name: ENV.DISPLAY_NAME,
+        email: ENV.EMAIL,
       });
     }
     if (path === 'pros') {
@@ -69,44 +74,48 @@ export class ApiClient {
     const mocked = this.mockForGet(path);
     if (mocked) return mocked;
 
-    const headers =
-      options?.auth === false ? {} : this.authHeaders();
-
+    const headers = options?.auth === false ? {} : this.authHeaders();
     return this.request.get(path, {
       headers,
-      ...(options?.params ? { params: options.params } : {})
+      ...(options?.params ? { params: options.params } : {}),
     });
   }
 
   async post(
     path: string,
     data?: Record<string, unknown>,
-    options?: PostOptions
+    options?: RequestOptions,
   ): Promise<APIResponse> {
     const mocked = this.mockForPost(path, data);
     if (mocked) return mocked;
 
-    const headers =
-      options?.auth === false ? {} : this.authHeaders();
-
+    const headers = options?.auth === false ? {} : this.authHeaders();
     return this.request.post(path, {
       ...(data !== undefined ? { data } : {}),
-      headers
+      headers,
+    });
+  }
+
+  async patch(
+    path: string,
+    data?: object,
+    options?: RequestOptions,
+  ): Promise<APIResponse> {
+    const headers = options?.auth === false ? {} : this.authHeaders();
+    return this.request.patch(path, {
+      ...(data !== undefined ? { data } : {}),
+      headers,
     });
   }
 
   async put(path: string, data?: object): Promise<APIResponse> {
-    const headers = this.authHeaders();
-
     return this.request.put(path, {
-      headers,
-      ...(data ? { data } : {})
+      headers: this.authHeaders(),
+      ...(data ? { data } : {}),
     });
   }
 
   async delete(path: string): Promise<APIResponse> {
-    return this.request.delete(path, {
-      headers: this.authHeaders()
-    });
+    return this.request.delete(path, { headers: this.authHeaders() });
   }
 }

@@ -30,6 +30,4 @@ test.describe('Search API Tests', () => {
     expect(body).toBeDefined();
   });
 
-  
-
 });
