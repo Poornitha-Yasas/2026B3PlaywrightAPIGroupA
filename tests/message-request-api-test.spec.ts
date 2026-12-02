@@ -1,5 +1,4 @@
-import { expect } from "@playwright/test";
-import { test } from "../src/custom-fixtures.ts/api-fixtures";
+import { expect, test } from "../src/custom-fixtures.ts/api-fixtures";
 import { contactRequest } from "../src/data/message-request-test-data";
 
 test.describe('Contact Request API Tests', () => {
