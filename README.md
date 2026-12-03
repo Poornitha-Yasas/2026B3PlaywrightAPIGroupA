@@ -35,7 +35,7 @@ The UI settings default to the test site, `/signin`, and `/profile`. Override th
 ## Run
 
 ```bash
-npm test                 # UI tests in a visible Chromium window
+npm test                 # Full UI and API suite
 npm run test:ui          # UI tests in Chromium
 npm run test:chromium    # UI tests in Chromium only
 npm run test:auth        # Sign-in test
@@ -64,3 +64,19 @@ Allure reporting is enabled for both UI and API tests. UI results are written to
 UI profile data is in `src/data/myprofile-test-data.json`; image fixtures are in `src/images`. For TC_010, change `serviceLocationName` to any place and set `serviceLocationCountry` as needed. The test geocodes that name to set the browser location and map pin. The two work-limit tests require two entries in the relevant section. Removal scenarios require an existing entry. Profile tests sign in independently, so use a dedicated test account and reset its data when repeatable results are needed.
 
 The Selenium project’s custom TestNG listener maps to Playwright’s built-in list and HTML reporters. Selenium browser lifecycle setup maps to `playwright.config.ts` and `src/core/UiTest.ts`.
+
+## Jenkins
+
+The root `Jenkinsfile` runs the full suite by default, with optional UI-only or API-only runs. It installs npm dependencies and Chromium, type-checks the project, publishes JUnit results, builds the Allure report, and archives Playwright reports and test artifacts. CI runs browsers headlessly; local runs remain headed by default.
+
+Configure a Jenkins NodeJS installation named `node22` (Node.js 22), plus the Pipeline, GitHub, JUnit, Timestamper, and Allure plugins. Configure the Allure Commandline tool as `allure`. The Linux agent needs Playwright's Chromium system dependencies installed.
+
+Add these Jenkins credentials:
+
+| Credential ID | Type | Values used |
+|---|---|---|
+| `playwright-test-account` | Username with password | Test account email and password |
+| `playwright-app-base-url` | Secret text | UI application base URL |
+| `playwright-api-base-url` | Secret text | API base URL, including `/api/` |
+
+Create a Pipeline job using “Pipeline script from SCM” and `Jenkinsfile`. Configure the GitHub webhook to trigger push builds; the pipeline also schedules a nightly run. `TEST_SCOPE` selects `all` (default), `ui`, or `api`; `RETRY_COUNT` defaults to 2.
