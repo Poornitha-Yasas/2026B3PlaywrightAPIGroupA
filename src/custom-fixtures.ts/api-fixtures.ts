@@ -11,6 +11,7 @@ import { ChatApi } from '../services/chat-api';
 import { SearchApi } from '../services/search-api';
 import { UserApi } from '../services/user-api';
 import { getAuthToken } from '../util/auth-helper';
+import { RegisterApi } from '../services/register-api';
 
 type MyFixtures = {
   apiClient: ApiClient;
@@ -24,6 +25,7 @@ type MyFixtures = {
   consoleChatApi: ConsoleChatApi;
   consoleApproveRequestApi: ConsoleApproveRequestApi;
   consoleRejectRequestApi: ConsoleRejectRequestApi;
+  registerApi: RegisterApi;
 };
 
 export const test = base.extend<MyFixtures>({
@@ -72,6 +74,20 @@ export const test = base.extend<MyFixtures>({
   consoleRejectRequestApi: async ({ apiClient }, use) => {
     await use(new ConsoleRejectRequestApi(apiClient));
   },
+ registerApi: async ({ }, use) => {
+    const context = await request.newContext({
+      baseURL: envConfig.BASE_URL,
+    });
+
+    try {
+      // Give the test a registration service backed by this request context.
+      await use(new RegisterApi(new ApiClient(context)));
+    } finally {
+      // Release the context after the test to avoid leaking network resources.
+      await context.dispose();
+    }
+  },
+
 });
 
 export { expect };
