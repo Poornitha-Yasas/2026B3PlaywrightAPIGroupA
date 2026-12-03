@@ -22,7 +22,7 @@ pipeline {
     CI = 'true'
     TOKEN_PATH = 'auth/login'
     NODE_VERSION = '22.18.0'
-    PATH+NODE = "${WORKSPACE}/.tools/node-v22.18.0-linux-x64/bin"
+    PATH = "${env.WORKSPACE}/.tools/node-v22.18.0-linux-x64/bin:${env.PATH}"
   }
 
   stages {
