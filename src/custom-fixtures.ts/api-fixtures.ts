@@ -9,7 +9,9 @@ import { ContactRequest } from '../services/contact-request-api';
 import { FilterApi } from '../services/filter-api';
 import { ChatApi } from '../services/chat-api';
 import { SearchApi } from '../services/search-api';
+import { RatingApi } from '../services/rating-api';
 import { UserApi } from '../services/user-api';
+import { UserProfileApi } from '../services/user-profile-api';
 import { getAuthToken } from '../util/auth-helper';
 import { RegisterApi } from '../services/register-api';
 
@@ -17,8 +19,10 @@ type MyFixtures = {
   apiClient: ApiClient;
   chatApi: ChatApi;
   userApi: UserApi;
+  userProfileApi: UserProfileApi;
   contactRequestApi: ContactRequest;
   searchApi: SearchApi;
+  ratingApi: RatingApi;
   filterApi: FilterApi;
   publicFilterApi: FilterApi;
   consoleRequestsApi: ConsoleRequestsApi;
@@ -45,11 +49,17 @@ export const test = base.extend<MyFixtures>({
   userApi: async ({ apiClient }, use) => {
     await use(new UserApi(apiClient));
   },
+  userProfileApi: async ({ apiClient }, use) => {
+    await use(new UserProfileApi(apiClient));
+  },
   contactRequestApi: async ({ apiClient }, use) => {
     await use(new ContactRequest(apiClient));
   },
   searchApi: async ({ apiClient }, use) => {
     await use(new SearchApi(apiClient));
+  },
+  ratingApi: async ({ apiClient }, use) => {
+    await use(new RatingApi(apiClient));
   },
   filterApi: async ({ apiClient }, use) => {
     await use(new FilterApi(apiClient));
