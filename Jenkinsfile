@@ -1,10 +1,6 @@
 pipeline {
   agent any
 
-  tools {
-    nodejs 'node22'
-  }
-
   triggers {
     githubPush()
     cron('H 2 * * *')
@@ -25,6 +21,8 @@ pipeline {
   environment {
     CI = 'true'
     TOKEN_PATH = 'auth/login'
+    NODE_VERSION = '22.18.0'
+    PATH+NODE = "${WORKSPACE}/.tools/node-v22.18.0-linux-x64/bin"
   }
 
   stages {
@@ -36,6 +34,16 @@ pipeline {
 
     stage('Install') {
       steps {
+        sh '''
+          set -eu
+          mkdir -p .tools
+          curl -fsSLo .tools/node.tar.xz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz"
+          curl -fsSLo .tools/SHASUMS256.txt "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt"
+          grep "  node-v${NODE_VERSION}-linux-x64.tar.xz$" .tools/SHASUMS256.txt > .tools/node.sha256
+          (cd .tools && sha256sum -c node.sha256)
+          tar -xJf .tools/node.tar.xz -C .tools
+          rm .tools/node.tar.xz .tools/SHASUMS256.txt .tools/node.sha256
+        '''
         sh 'node --version && npm --version'
         sh 'npm ci'
         sh 'npx playwright install chromium'

@@ -69,7 +69,7 @@ The Selenium project’s custom TestNG listener maps to Playwright’s built-in 
 
 The root `Jenkinsfile` runs the full suite by default, with optional UI-only or API-only runs. It installs npm dependencies and Chromium, type-checks the project, publishes JUnit results, builds the Allure report, and archives Playwright reports and test artifacts. CI runs browsers headlessly; local runs remain headed by default.
 
-Configure a Jenkins NodeJS installation named `node22` (Node.js 22), plus the Pipeline, GitHub, JUnit, Timestamper, and Allure plugins. Configure the Allure Commandline tool as `allure`. The Linux agent needs Playwright's Chromium system dependencies installed.
+The pipeline downloads and checksum-verifies Node.js 22.18.0, so no Jenkins NodeJS tool installation is required. Install the Pipeline, GitHub, JUnit, Timestamper, and Allure plugins, and configure the Allure Commandline tool as `allure`. The Linux agent needs `curl`, `tar`, `sha256sum`, and Playwright's Chromium system dependencies installed.
 
 Add these Jenkins credentials:
 
