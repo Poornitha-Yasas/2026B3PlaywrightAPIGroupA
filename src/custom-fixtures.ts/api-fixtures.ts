@@ -9,6 +9,7 @@ import { ContactRequest } from '../services/contact-request-api';
 import { FilterApi } from '../services/filter-api';
 import { ChatApi } from '../services/chat-api';
 import { SearchApi } from '../services/search-api';
+import { RatingApi } from '../services/rating-api';
 import { UserApi } from '../services/user-api';
 import { getAuthToken } from '../util/auth-helper';
 
@@ -18,6 +19,7 @@ type MyFixtures = {
   userApi: UserApi;
   contactRequestApi: ContactRequest;
   searchApi: SearchApi;
+  ratingApi: RatingApi;
   filterApi: FilterApi;
   publicFilterApi: FilterApi;
   consoleRequestsApi: ConsoleRequestsApi;
@@ -48,6 +50,9 @@ export const test = base.extend<MyFixtures>({
   },
   searchApi: async ({ apiClient }, use) => {
     await use(new SearchApi(apiClient));
+  },
+  ratingApi: async ({ apiClient }, use) => {
+    await use(new RatingApi(apiClient));
   },
   filterApi: async ({ apiClient }, use) => {
     await use(new FilterApi(apiClient));
