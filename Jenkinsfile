@@ -37,12 +37,13 @@ pipeline {
         sh '''
           set -eu
           mkdir -p .tools
-          curl -fsSLo .tools/node.tar.xz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz"
+          archive="node-v${NODE_VERSION}-linux-x64.tar.xz"
+          curl -fsSLo ".tools/${archive}" "https://nodejs.org/dist/v${NODE_VERSION}/${archive}"
           curl -fsSLo .tools/SHASUMS256.txt "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt"
-          grep "  node-v${NODE_VERSION}-linux-x64.tar.xz$" .tools/SHASUMS256.txt > .tools/node.sha256
+          grep "  ${archive}$" .tools/SHASUMS256.txt > .tools/node.sha256
           (cd .tools && sha256sum -c node.sha256)
-          tar -xJf .tools/node.tar.xz -C .tools
-          rm .tools/node.tar.xz .tools/SHASUMS256.txt .tools/node.sha256
+          tar -xJf ".tools/${archive}" -C .tools
+          rm ".tools/${archive}" .tools/SHASUMS256.txt .tools/node.sha256
         '''
         sh 'node --version && npm --version'
         sh 'npm ci'
