@@ -17,7 +17,8 @@
     "report:allure": "allure open allure-results",
     "report:allure:api": "allure open allure-results",
     "allure:clean": "node scripts/clean-allure-results.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:profile-api": "playwright test --config=playwright.api.config.ts tests/api/myprofile/MyProfile.spec.ts"
   },
   "keywords": [],
   "author": "",
