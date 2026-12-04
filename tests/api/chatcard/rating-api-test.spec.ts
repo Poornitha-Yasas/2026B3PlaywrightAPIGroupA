@@ -1,4 +1,4 @@
-import { expect, test } from '../src/custom-fixtures.ts/api-fixtures';
+import { expect, test } from '../../../src/custom-fixtures.ts/api-fixtures';
 
 test.describe('Rating API Tests', () => {
   test('creates a rating for professional 825', async ({ ratingApi }) => {
