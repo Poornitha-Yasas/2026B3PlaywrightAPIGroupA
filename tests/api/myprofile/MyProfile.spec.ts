@@ -10,6 +10,9 @@ import { envConfig } from '../../../src/config/env.config';
 import { getAuthToken } from '../../../src/util/auth-helper';
 import { recordHttpStatus } from '../../../src/utils/HttpStatusReporter';
 
+// Keep the browser invisible for My Profile without changing other suites.
+test.use({ headless: true });
+
 const dataFile = 'src/data/myprofile-test-data.json';
 const caseData = (id: string, index = 0): ProfileTestData => {
   const rows = getTestDataListById<ProfileTestData>(dataFile, id);
