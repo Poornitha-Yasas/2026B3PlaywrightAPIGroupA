@@ -1,4 +1,4 @@
-import{expect, test,} from "../src/custom-fixtures.ts/api-fixtures";
+import{expect, test,} from "../../../src/custom-fixtures.ts/api-fixtures";
 test.describe('Console Chat API Tests', () => {
     test('Get console chat messages', async ({ consoleChatApi }) => {
         const response = await consoleChatApi.getChatMessages();

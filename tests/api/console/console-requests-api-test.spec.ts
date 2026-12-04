@@ -1,4 +1,4 @@
-import {expect, test,} from "../src/custom-fixtures.ts/api-fixtures";
+import {expect, test,} from "../../../src/custom-fixtures.ts/api-fixtures";
 
 test.describe('Console Requests API Tests', () => {
     test('Get console requests', async ({ consoleRequestsApi }) => {
