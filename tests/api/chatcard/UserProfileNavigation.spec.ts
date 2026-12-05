@@ -1,5 +1,5 @@
-import { expect, test } from '../src/core/UiTest';
-import { SignInFunctions } from '../src/functions/SignInFunctions';
+import { expect, test } from '../../../src/core/UiTest';
+import { SignInFunctions } from '../../../src/functions/SignInFunctions';
 import type { Page, Response } from '@playwright/test';
 
 test('opens another professional profile and loads its profile data', async ({ page }: { page: Page }) => {
