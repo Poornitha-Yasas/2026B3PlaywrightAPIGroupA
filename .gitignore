@@ -13,3 +13,4 @@ node_modules/
 /allure-api-results/
 /allure-report/
 /allure-api-report/
+playwright-api-report/
